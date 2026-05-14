@@ -1,65 +1,285 @@
-import Image from "next/image";
+import Link from "next/link"
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="landing">
+
+      {/* Nav */}
+      <nav className="landing-nav">
+        <span className="landing-logo">Turnify</span>
+        <div className="nav-acciones">
+          <Link href="/login" className="nav-link">Ingresar</Link>
+          <Link href="/registro" className="nav-btn">Crear cuenta</Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-badge">Para barberos independientes</div>
+        <h1 className="hero-titulo">
+          Tu agenda online.<br />
+          <span className="hero-acento">Sin WhatsApp.</span>
+        </h1>
+        <p className="hero-sub">
+          Comparte tu link, tus clientes reservan solos.
+          Tú ves tu agenda en tiempo real.
+        </p>
+        <div className="hero-acciones">
+          <Link href="/registro" className="btn-primario">
+            Crear mi perfil gratis
+          </Link>
+          <Link href="/b/miguel-rojas" className="btn-secundario" target="_blank">
+            Ver demo
+          </Link>
         </div>
-      </main>
+      </section>
+
+      {/* Features */}
+      <section className="features">
+        {[
+          {
+            titulo: "Un link para todo",
+            desc: "Comparte tuapp.cl/tu-nombre en Instagram o WhatsApp. Tus clientes reservan en 30 segundos.",
+          },
+          {
+            titulo: "Sin choques de horario",
+            desc: "El sistema bloquea automáticamente los horarios ocupados. Nunca más dos clientes a la misma hora.",
+          },
+          {
+            titulo: "Tu agenda en tiempo real",
+            desc: "Ve quién viene hoy, confirma o cancela turnos, y bloquea horas con un clic.",
+          },
+        ].map((f) => (
+          <div key={f.titulo} className="feature-card">
+            <h3 className="feature-titulo">{f.titulo}</h3>
+            <p className="feature-desc">{f.desc}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* CTA final */}
+      <section className="cta">
+        <h2 className="cta-titulo">Empieza hoy, gratis</h2>
+        <p className="cta-sub">Sin tarjeta de crédito. Sin complicaciones.</p>
+        <Link href="/registro" className="btn-primario">
+          Crear mi cuenta
+        </Link>
+      </section>
+
+      <footer className="footer">
+        <span>Turnify · Hecho para barberos</span>
+      </footer>
+
+      <style>{`
+        .landing {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+
+        /* Nav */
+        .landing-nav {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 20px 32px;
+          border-bottom: 1px solid var(--color-border);
+          position: sticky;
+          top: 0;
+          background: var(--color-bg);
+          z-index: 10;
+        }
+
+        .landing-logo {
+          font-family: var(--font-display);
+          font-size: 22px;
+          color: var(--color-accent);
+          letter-spacing: -0.02em;
+        }
+
+        .nav-acciones {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .nav-link {
+          font-size: 14px;
+          color: var(--color-muted);
+          text-decoration: none;
+          padding: 8px 12px;
+          transition: color 0.15s;
+        }
+        .nav-link:hover { color: var(--color-text); }
+
+        .nav-btn {
+          font-size: 13px;
+          font-weight: 500;
+          color: #0e0e0e;
+          background: var(--color-accent);
+          text-decoration: none;
+          padding: 8px 16px;
+          border-radius: 8px;
+          transition: opacity 0.15s;
+        }
+        .nav-btn:hover { opacity: 0.88; }
+
+        /* Hero */
+        .hero {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 80px 24px 60px;
+          max-width: 680px;
+          margin: 0 auto;
+          width: 100%;
+        }
+
+        .hero-badge {
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--color-accent);
+          background: var(--color-accent-dim);
+          border: 1px solid rgba(201,169,110,0.2);
+          padding: 5px 14px;
+          border-radius: 20px;
+          margin-bottom: 28px;
+        }
+
+        .hero-titulo {
+          font-family: var(--font-display);
+          font-size: clamp(40px, 8vw, 64px);
+          font-weight: 400;
+          color: var(--color-text);
+          line-height: 1.1;
+          margin-bottom: 20px;
+        }
+
+        .hero-acento {
+          color: var(--color-accent);
+          font-style: italic;
+        }
+
+        .hero-sub {
+          font-size: 17px;
+          color: var(--color-muted);
+          font-weight: 300;
+          line-height: 1.6;
+          max-width: 440px;
+          margin-bottom: 40px;
+        }
+
+        .hero-acciones {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .btn-primario {
+          padding: 14px 28px;
+          background: var(--color-accent);
+          color: #0e0e0e;
+          border: none;
+          border-radius: 10px;
+          font-size: 15px;
+          font-weight: 500;
+          cursor: pointer;
+          text-decoration: none;
+          transition: opacity 0.15s;
+          font-family: var(--font-body);
+          display: inline-block;
+        }
+        .btn-primario:hover { opacity: 0.88; }
+
+        .btn-secundario {
+          padding: 14px 28px;
+          background: transparent;
+          color: var(--color-muted);
+          border: 1px solid var(--color-border);
+          border-radius: 10px;
+          font-size: 15px;
+          cursor: pointer;
+          text-decoration: none;
+          transition: color 0.15s, border-color 0.15s;
+          font-family: var(--font-body);
+          display: inline-block;
+        }
+        .btn-secundario:hover {
+          color: var(--color-text);
+          border-color: var(--color-muted);
+        }
+
+        /* Features */
+        .features {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 16px;
+          padding: 0 24px 80px;
+          max-width: 900px;
+          margin: 0 auto;
+          width: 100%;
+        }
+
+        .feature-card {
+          background: var(--color-surface);
+          border: 1px solid var(--color-border);
+          border-radius: 12px;
+          padding: 24px;
+        }
+
+        .feature-titulo {
+          font-family: var(--font-display);
+          font-size: 18px;
+          font-weight: 400;
+          color: var(--color-text);
+          margin-bottom: 10px;
+        }
+
+        .feature-desc {
+          font-size: 14px;
+          color: var(--color-muted);
+          font-weight: 300;
+          line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta {
+          text-align: center;
+          padding: 80px 24px;
+          border-top: 1px solid var(--color-border);
+          background: var(--color-surface);
+        }
+
+        .cta-titulo {
+          font-family: var(--font-display);
+          font-size: 36px;
+          font-weight: 400;
+          color: var(--color-text);
+          margin-bottom: 10px;
+        }
+
+        .cta-sub {
+          font-size: 14px;
+          color: var(--color-muted);
+          font-weight: 300;
+          margin-bottom: 28px;
+        }
+
+        /* Footer */
+        .footer {
+          text-align: center;
+          padding: 24px;
+          font-size: 12px;
+          color: var(--color-muted);
+          border-top: 1px solid var(--color-border);
+        }
+      `}</style>
     </div>
-  );
+  )
 }
